@@ -1,5 +1,8 @@
 import { useState, useCallback, useRef } from 'react';
-import { getRecommendations } from '../api/recommend';
+import { createRecommendations } from '../recommendations/recommendations.js';
+import { tmdbCatalogAdapter } from '../recommendations/tmdbAdapter.js';
+
+const recommendations = createRecommendations(tmdbCatalogAdapter);
 
 export function useRecommendations() {
   const [primaryMovies, setPrimaryMovies] = useState([]);
@@ -17,7 +20,7 @@ export function useRecommendations() {
     setFetched(true);
 
     try {
-      const { primary, secondary } = await getRecommendations(answers);
+      const { primary, secondary } = await recommendations.fromQuiz(answers);
       if (id !== requestRef.current) return;
       setPrimaryMovies(primary);
       setSecondaryMovies(secondary);

@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { supabase } from '../api/supabase';
-import { migrateWatchlist } from '../api/supabaseWatchlist';
+import { supabase } from '../api/supabase.js';
+import { createWatchlist } from '../watchlist/watchlist.js';
+import { createLocalWatchlistAdapter } from '../watchlist/localAdapter.js';
+import { createCloudWatchlistAdapter } from '../watchlist/cloudAdapter.js';
 
 const AuthContext = createContext(null);
 
@@ -20,7 +22,12 @@ export function AuthProvider({ children }) {
       const newUser = session?.user ?? null;
       setUser(newUser);
       if (newUser && event === 'SIGNED_IN') {
-        migrateWatchlist(newUser.id).catch(console.error);
+        const watchlist = createWatchlist({
+          local: createLocalWatchlistAdapter(),
+          cloud: createCloudWatchlistAdapter(newUser.id),
+          isOnline: true,
+        });
+        watchlist.migrateLocalToCloud().catch(console.error);
       }
     });
 
