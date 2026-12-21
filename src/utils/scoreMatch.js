@@ -1,7 +1,7 @@
 import {
   GENRE_MAP, VIBE_GENRES, COMPANY_GENRES, TIME_RANGES, ERA_RANGES,
-} from '../data/answerMappings';
-import { toMovieGenres } from '../api/tmdb';
+} from '../data/answerMappings.js';
+import { toMovieGenres } from '../api/tmdb.js';
 
 const toArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 
